@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CorreioLoja;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Message;
@@ -20,7 +21,7 @@ class ContactoController extends Controller
     public function store(Request $pedido): RedirectResponse
     {
         $destino = config('sole.contacto_email');
-        abort_unless(is_string($destino) && filter_var($destino, FILTER_VALIDATE_EMAIL), 404);
+        abort_unless(CorreioLoja::disponivel() && is_string($destino) && filter_var($destino, FILTER_VALIDATE_EMAIL), 404);
 
         $dados = $pedido->validate([
             'nome' => ['required', 'string', 'min:2', 'max:120'],

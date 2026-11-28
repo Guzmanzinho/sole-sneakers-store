@@ -12,7 +12,7 @@
                 </dl>
                 @if(config('sole.demo'))<p class="texto-secundario">Localização, email e horário de demonstração.</p>@endif
             </div>
-            @if(filter_var(config('sole.contacto_email'), FILTER_VALIDATE_EMAIL))
+            @if(\App\Services\CorreioLoja::disponivel() && filter_var(config('sole.contacto_email'), FILTER_VALIDATE_EMAIL))
                 <form action="{{ route('contactos.enviar') }}" method="POST" class="contactos-form formulario">
                     @csrf <h2>Enviar uma mensagem</h2>
                     <x-campo nome="nome" rotulo="Nome"><input id="nome" name="nome" value="{{ old('nome') }}" required minlength="2" maxlength="120" autocomplete="name"></x-campo>

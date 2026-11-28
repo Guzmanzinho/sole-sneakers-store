@@ -1,15 +1,16 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "sole/sneakers-store",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Catálogo académico de sapatilhas com Laravel e MySQL.",
+    "keywords": ["laravel", "catalogo", "sapatilhas"],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "cloudinary/cloudinary_php": "^3.0",
         "laravel/framework": "^13.17",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "resend/resend-php": "^1.19"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
