@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Services\DestaqueSapatilha;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,5 +24,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('administrar', fn (User $utilizador): bool => $utilizador->is_admin === true);
+        View::composer(
+            ['loja.inicio', 'sapatilhas.index', 'sapatilhas.show', 'marcas.index', 'marcas.show'],
+            fn ($view) => $view->with('destaque', app(DestaqueSapatilha::class)->escolher(request()->session())),
+        );
     }
 }
