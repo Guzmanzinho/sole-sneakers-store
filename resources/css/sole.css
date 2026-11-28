@@ -137,11 +137,11 @@ svg.lucide { width: 1.2em; height: 1.2em; flex: none; }
 .cabecalho-pagina > p { margin-top: .65rem; color: var(--muted); max-width: 55ch; }
 .filtros { display: grid; grid-template-columns: minmax(10rem, 1.4fr) repeat(4, minmax(0, 1fr)) auto; gap: .75rem; align-items: start; padding: 1rem; border: 1px solid var(--line); background: #f6f5f0; }
 .filtros .botao { margin-top: 1.65rem; }
-.campo { display: grid; gap: .35rem; min-width: 0; }
+.campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; min-width: 0; }
 .campo > label { font-weight: 650; font-size: .84rem; }
 .campo > input:not([type=file]), .campo > select, .campo > textarea, .admin-pesquisa input { width: 100%; min-height: 2.8rem; padding: .55rem .7rem; border: 1px solid #bfbeb5; background-color: #fffefa; font-family: inherit; }
 .campo > select { padding-right: 1.5rem; }
-.campo > input[type=file] { max-width: 100%; }
+.campo > input[type=file] { width: 100%; min-width: 0; }
 .campo > input[type=file]::file-selector-button { margin-right: .65rem; padding: .48rem .7rem; border: 1px solid var(--line); background: var(--stone); font-weight: 600; }
 .campo > small, .texto-secundario { color: var(--muted); font-size: .82rem; }
 .erro-campo { color: #9b2318; font-size: .83rem; }
@@ -226,7 +226,7 @@ svg.lucide { width: 1.2em; height: 1.2em; flex: none; }
 .linha-recente span { color: var(--muted); font-size: .86rem; }
 .admin-pesquisa { display: flex; max-width: 34rem; gap: .5rem; margin-block: 1rem; }
 .admin-pesquisa input { width: 100%; }
-.tabela-wrap { overflow-x: auto; width: 100%; margin-bottom: 1.1rem; border: 1px solid var(--line); background: #fffefa; }
+.tabela-wrap { position: relative; overflow-x: auto; width: 100%; margin-bottom: 1.1rem; border: 1px solid var(--line); background: #fffefa; }
 .tabela-wrap table { width: 100%; border-collapse: collapse; text-align: left; }
 .tabela-wrap th, .tabela-wrap td { padding: .75rem .9rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tabela-wrap thead { background: var(--stone); }

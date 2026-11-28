@@ -11,11 +11,13 @@
 | Testes em MySQL | 43 de 43 testes passaram, 203 asserções, na base dedicada `sole_testing` |
 | Ferramentas | `npm ci`, `npm run build`, Pint, `php artisan migrate:status` e `php artisan route:list --except-vendor` concluídos |
 | Dependências | Composer validou o manifesto e os audits de Composer e npm encontraram zero vulnerabilidades nas versões instaladas nessa data |
-| Chrome com Playwright | Sete páginas em cinco larguras de 390 a 1920 px, sem imagens em falta, erros de consola ou deslocamento horizontal |
+| Chrome com Playwright | Sete páginas públicas em cinco larguras de 390 a 1920 px e cinco páginas administrativas a 390 px, sem imagens em falta, erros de consola ou deslocamento horizontal da página |
 | Percursos no navegador | Destaque em refresh, menu móvel, teclado, pesquisa, preço crescente e decrescente, login cliente e admin, favoritos, upload local e envio para correio de demonstração |
 | Git | Histórico local incremental, com mensagens em PT-PT e autoria técnica Codex. |
 
 A verificação de imagens usa o disco local no navegador e simulação dos erros do serviço remoto nos testes automatizados. O modo local serve a imagem pela aplicação e não precisa de uma ligação simbólica de armazenamento.
+
+A revisão móvel corrigiu o deslocamento da página causado por uma tabela e pelo seletor de ficheiros. A tabela continua a permitir deslocamento dentro da sua área. O teste confirmou também o carregamento de GSAP e a conclusão da animação do destaque.
 
 ## Reiniciar este ambiente Windows
 
