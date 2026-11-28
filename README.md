@@ -1,58 +1,66 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SOLE Sneakers Store
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Catálogo de sapatilhas para a unidade curricular de Aplicações Centradas em Redes do CTeSP em Tecnologias e Programação de Sistemas de Informação. A interface utiliza português de Portugal e apresenta os preços em euros.
 
-## About Laravel
+A loja apresenta marcas e sapatilhas, pesquisa, filtros, ordenação, destaques aleatórios e favoritos privados. A área reservada usa Laravel Breeze e permite gerir marcas, sapatilhas e imagens com uma conta de administrador.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Executar localmente
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Instale PHP 8.4 com PDO MySQL, PDO SQLite, cURL, DOM, Fileinfo, GD, Intl, Mbstring, OpenSSL e Zip. Use Composer 2, Node.js 24 com npm, Git e MySQL 8.4. Para usar a base de dados incluída na configuração Compose, instale Docker com Compose.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```sh
+composer install
+npm ci
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Em PowerShell, use `Copy-Item .env.example .env` para copiar a configuração. Defina em `.env` o endereço, a porta e uma palavra-passe MySQL. Crie a base de dados e o utilizador local antes de executar as migrations. Se usar Compose, `docker compose up -d mysql` prepara a base de dados e o utilizador a partir dessas variáveis.
 
-## Contributing
+```sh
+php artisan migrate --seed
+npm run build
+php artisan serve --host=127.0.0.1 --port=8092
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Abra [http://127.0.0.1:8092](http://127.0.0.1:8092). Pode usar `npm run dev` num segundo terminal para recompilar os recursos enquanto trabalha nas vistas.
 
-## Code of Conduct
+## Contas de demonstração
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Preencha `SOLE_ADMIN_EMAIL`, `SOLE_ADMIN_PASSWORD`, `SOLE_CLIENT_EMAIL` e `SOLE_CLIENT_PASSWORD` com valores exclusivos de teste. Use palavras-passe de pelo menos 12 caracteres. Crie as contas com `php artisan db:seed --class=ContasDemonstracaoSeeder`. O seeder conserva as contas existentes e recusa alterar o papel de uma conta que já existe.
 
-## Security Vulnerabilities
+## Imagens e correio
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+O modo local guarda os uploads no disco público de Laravel e serve-os pela aplicação. Para Cloudinary, use `SOLE_IMAGE_DRIVER=cloudinary` e a variável privada `CLOUDINARY_URL` obtida na consola do serviço. As ilustrações de demonstração vão no repositório e têm origem documentada em [Recursos gráficos](docs/ASSETS.md).
 
-## License
+O transporte de correio local é `log`. A aplicação apresenta uma mensagem de demonstração nesse modo. Em ambiente público, configure um transporte real para ativar o contacto e a recuperação de palavra-passe. O endereço de destino do formulário é definido em `SOLE_CONTACT_EMAIL`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Verificações
+
+```sh
+npm run build
+php artisan test
+php vendor/bin/pint --test
+php artisan route:list
+php artisan migrate:status
+```
+
+O PHPUnit usa SQLite em memória por predefinição. Para os testes de integração, configure `DB_CONNECTION=mysql` e aponte `DB_DATABASE` para uma base dedicada e descartável. Os testes da aplicação recriam o esquema dessa base.
+
+## Capturas locais
+
+![Página inicial da SOLE em Chrome a 1440 píxeis](docs/screenshots/inicio-1440.png)
+
+[Catálogo a 390 píxeis](docs/screenshots/catalogo-390.png) · [Ficha da sapatilha](docs/screenshots/detalhe-1440.png) · [Painel de administração](docs/screenshots/admin-1440.png)
+
+## Documentação
+
+- [Arquitetura e modelo de dados](docs/ARCHITECTURE.md)
+- [Checklist do enunciado](docs/REQUIREMENTS_CHECKLIST.md)
+- [Deploy com Docker, Render, Aiven e Cloudinary](docs/DEPLOYMENT.md)
+- [Estado e resultados verificados](docs/PROJECT_STATUS.md)
+- [Log de atividade](docs/ACTIVITY_LOG.md)
+- [Preparação da defesa](docs/DEFESA.md)
+- [Minuta editável do relatório](docs/Mini%20Relatorio%20SOLE.docx)
+
+A publicação depende de um repositório remoto autorizado, das contas dos serviços e da confirmação do professor para a demonstração gratuita com um fornecedor alternativo de MySQL.
