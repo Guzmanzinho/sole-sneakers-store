@@ -1,4 +1,5 @@
 <x-guest-layout>
+    <x-slot name="titulo">Criar conta</x-slot>
     <form method="POST" action="{{ route('register') }}">
         @csrf
 

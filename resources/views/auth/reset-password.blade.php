@@ -1,4 +1,5 @@
 <x-guest-layout>
+    <x-slot name="titulo">Redefinir palavra-passe</x-slot>
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 

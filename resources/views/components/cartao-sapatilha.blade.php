@@ -9,7 +9,9 @@
     </div>
     <div class="produto-info">
         <div><p>{{ $sapatilha->marca->nome }} <span>· {{ \App\Models\Sapatilha::CATEGORIAS[$sapatilha->categoria] }}</span></p>
-            <h3><a href="{{ route('sapatilhas.show', $sapatilha->slug) }}">{{ $sapatilha->nome }}</a></h3></div>
+            <h3><a href="{{ route('sapatilhas.show', $sapatilha->slug) }}">{{ $sapatilha->nome }}</a></h3>
+            @if($sapatilha->disponivel())<p class="produto-disponivel">Disponível</p>@endif
+        </div>
         <strong>{{ $sapatilha->precoFormatado() }}</strong>
     </div>
 </article>
