@@ -19,7 +19,7 @@ class SapatilhaController extends Controller
 
         return view('admin.sapatilhas.index', [
             'sapatilhas' => Sapatilha::with('marca')
-                ->when($filtros['q'] ?? null, fn ($query, $q) => $query->whereLike('nome', "%{$q}%"))
+                ->when(filled($filtros['q'] ?? null), fn ($query) => $query->whereLike('nome', '%'.$filtros['q'].'%'))
                 ->latest()->latest('id')->paginate(15)->withQueryString(),
         ]);
     }

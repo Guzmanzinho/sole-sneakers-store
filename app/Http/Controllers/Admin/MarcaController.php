@@ -21,7 +21,7 @@ class MarcaController extends Controller
 
         return view('admin.marcas.index', [
             'marcas' => Marca::withCount('sapatilhas')
-                ->when($filtros['q'] ?? null, fn ($query, $q) => $query->whereLike('nome', "%{$q}%"))
+                ->when(filled($filtros['q'] ?? null), fn ($query) => $query->whereLike('nome', '%'.$filtros['q'].'%'))
                 ->orderBy('nome')->paginate(15)->withQueryString(),
         ]);
     }

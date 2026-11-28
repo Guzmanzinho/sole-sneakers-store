@@ -13,7 +13,7 @@ class SapatilhaController extends Controller
     {
         $filtros = $pedido->validated();
         $consulta = Sapatilha::with('marca')
-            ->when($filtros['q'] ?? null, fn ($query, $q) => $query->whereLike('nome', "%{$q}%"))
+            ->when(filled($filtros['q'] ?? null), fn ($query) => $query->whereLike('nome', '%'.$filtros['q'].'%'))
             ->when($filtros['marca'] ?? null, fn ($query, $slug) => $query->whereHas('marca', fn ($marca) => $marca->where('slug', $slug)))
             ->when($filtros['genero'] ?? null, fn ($query, $valor) => $query->where('genero', $valor))
             ->when($filtros['categoria'] ?? null, fn ($query, $valor) => $query->where('categoria', $valor));

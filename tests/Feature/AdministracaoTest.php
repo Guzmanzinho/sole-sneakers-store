@@ -6,6 +6,8 @@ use App\Models\Marca;
 use App\Models\Sapatilha;
 use App\Models\User;
 use App\Services\ArmazenamentoImagem;
+use App\Services\ImagensCatalogo;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -147,6 +149,24 @@ class AdministracaoTest extends TestCase
 
         $this->assertSame($sapatilha->nome, $sapatilha->fresh()->nome);
         $this->assertSame($sapatilha->imagem_url, $sapatilha->fresh()->imagem_url);
+    }
+
+    public function test_remove_a_imagem_nova_se_a_base_de_dados_recusar_a_escrita(): void
+    {
+        $marca = Marca::factory()->create();
+        $dados = $this->dadosSapatilha($marca);
+        $marca->delete();
+        $id = 'sole/catalogo/imagem-de-ensaio';
+        $this->mock(ArmazenamentoImagem::class, function (MockInterface $servico) use ($id): void {
+            $servico->shouldReceive('guardar')->once()->andReturn([
+                'imagem_url' => 'https://res.cloudinary.com/demo/image/upload/ensaio.jpg',
+                'imagem_public_id' => $id,
+            ]);
+            $servico->shouldReceive('limpar')->once()->with($id);
+        });
+
+        $this->expectException(QueryException::class);
+        app(ImagensCatalogo::class)->guardar(new Sapatilha, $dados, $this->imagem());
     }
 
     private function comoAdmin(): void
