@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MarcaController as AdminMarcaController;
 use App\Http\Controllers\Admin\SapatilhaController as AdminSapatilhaController;
 use App\Http\Controllers\ContactoController;
+use App\Http\Controllers\FavoritoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImagemLocalController;
 use App\Http\Controllers\MarcaController;
@@ -32,6 +33,12 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::middleware(['auth', 'can:usar-favoritos'])->prefix('favoritos')->name('favoritos.')->group(function () {
+    Route::get('/', [FavoritoController::class, 'index'])->name('index');
+    Route::post('/{sapatilha:slug}', [FavoritoController::class, 'store'])->name('store');
+    Route::delete('/{sapatilha:slug}', [FavoritoController::class, 'destroy'])->name('destroy');
+});
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:administrar'])->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');

@@ -19,6 +19,9 @@
         </nav>
         <div class="nav-acoes">
             <a class="icone-link" href="{{ route('sapatilhas.index') }}#pesquisa" aria-label="Procurar sapatilhas"><i data-lucide="search" aria-hidden="true">⌕</i></a>
+            @can('usar-favoritos')
+                <a class="icone-link" href="{{ route('favoritos.index') }}" aria-label="Favoritos" @if(request()->routeIs('favoritos.*')) aria-current="page" @endif><i data-lucide="heart" aria-hidden="true">♡</i></a>
+            @endcan
             @guest
                 <a class="conta-link" href="{{ route('login') }}">Iniciar sessão</a>
             @else

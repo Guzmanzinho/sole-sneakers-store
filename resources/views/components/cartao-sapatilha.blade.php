@@ -5,6 +5,7 @@
             <x-imagem-catalogo :src="$sapatilha->imagem_url" :alt="$sapatilha->nome.' em '.$sapatilha->cor" :largura="480" />
         </a>
         @unless($sapatilha->disponivel())<span class="produto-estado">Esgotada</span>@endunless
+        <div class="produto-favorito"><x-favorito :sapatilha="$sapatilha" /></div>
     </div>
     <div class="produto-info">
         <div><p>{{ $sapatilha->marca->nome }} <span>· {{ \App\Models\Sapatilha::CATEGORIAS[$sapatilha->categoria] }}</span></p>

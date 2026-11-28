@@ -24,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('administrar', fn (User $utilizador): bool => $utilizador->is_admin === true);
+        Gate::define('usar-favoritos', fn (User $utilizador): bool => $utilizador->is_admin === false);
         View::composer(
             ['loja.inicio', 'sapatilhas.index', 'sapatilhas.show', 'marcas.index', 'marcas.show'],
             fn ($view) => $view->with('destaque', app(DestaqueSapatilha::class)->escolher(request()->session())),

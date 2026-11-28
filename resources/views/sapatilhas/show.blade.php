@@ -19,6 +19,7 @@
                     <div><dt>Género</dt><dd>{{ \App\Models\Sapatilha::GENEROS[$sapatilha->genero] }}</dd></div>
                     <div><dt>Categoria</dt><dd><a href="{{ route('sapatilhas.index', ['categoria' => $sapatilha->categoria]) }}">{{ \App\Models\Sapatilha::CATEGORIAS[$sapatilha->categoria] }}</a></dd></div>
                 </dl>
+                <x-favorito :sapatilha="$sapatilha" :com-texto="true" />
                 @can('administrar')<a href="{{ route('admin.sapatilhas.edit', $sapatilha) }}" class="botao botao-linha">Editar sapatilha</a>@endcan
             </div>
         </section>
