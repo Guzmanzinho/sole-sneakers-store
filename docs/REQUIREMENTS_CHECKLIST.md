@@ -28,11 +28,11 @@ Referência — Projeto final de Aplicações Centradas em Redes, versão 1.0, a
 | Usabilidade, apresentação e responsive | Verificado em Chrome | Cinco larguras, navegação por teclado, formulários, estado vazio, imagens e consola. |
 | Paginação | Verificado | Catálogo, marcas, gestão e favoritos. O catálogo conserva os filtros. |
 | Envio de email na página de contactos | Verificado com transporte local | Validação, CSRF, limitação de pedidos e Laravel Mail. O envio externo depende de configuração autorizada. |
-| Cloudinary para uploads | Implementado e testado com simulação | SDK e serviço de uploads, substituição e limpeza. O teste remoto exige uma conta Cloudinary. |
+| Cloudinary para uploads | Verificado em produção | Upload e substituição em Cloudinary, URL no MySQL, persistência após redeploy e eliminação dos ativos de ensaio. |
 | GitHub | Publicado e verificado | Histórico original em `main` e [CI concluída](https://github.com/Guzmanzinho/sole-sneakers-store/actions/runs/47130390899). |
 | Aiven MySQL | Configuração preparada | Aiven encerrou o nível gratuito. Enzonic MySQL 8.4.13 foi ligado por TLS 1.3 com VERIFY_IDENTITY. Aceitação académica pendente. |
 | Render com Docker | Verificado em produção | [Serviço Docker Free](https://sole-sneakers-store.onrender.com), HTTPS e /up verificados. |
-| Relatório final e capa | PDF privado preparado | Capa CTeSP fornecida pelo aluno e unidade curricular confirmadas. Falta integrar os resultados do deploy quando este for validado. |
-| Entrega e defesa | Materiais preparados | O Teams indica entrega até 3 de dezembro de 2026 às 23h59. Falta adicionar a URL Render e confirmar as contas públicas. |
+| Relatório final e capa | PDF privado finalizado | Inclui a capa CTeSP, identificação do aluno, unidade curricular e as ligações de Render e GitHub. |
+| Entrega e defesa | Materiais preparados | O Teams indica entrega até 3 de dezembro de 2026 às 23h59. A URL pública e as contas de demonstração foram verificadas. Os dados estão no rascunho privado. |
 
 Os exemplos de permissões de compra do enunciado são concretizados neste tema pelos acessos ao catálogo, à gestão e aos favoritos.

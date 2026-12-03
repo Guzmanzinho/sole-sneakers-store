@@ -6,14 +6,15 @@ O enunciado indica GitHub, Render via Docker, Aiven para MySQL e Cloudinary para
 
 Para Aiven, crie ou use um serviço MySQL autorizado. No painel, obtenha o host, porta, base, utilizador, palavra-passe e CA do projeto. Crie as contas de administração da base e da aplicação com os privilégios correspondentes. Consulte [os passos de configuração MySQL](https://aiven.io/docs/products/mysql/get-started) e [a documentação do certificado](https://aiven.io/docs/platform/concepts/tls-ssl-certificates).
 
-A opção de demonstração usa [MySQL 8.4 no plano gratuito Enzonic](https://enzonic.dev/databases/mysql/). Confirme no painel que a instância selecionada é MySQL e que o plano é gratuito. Obtenha os parâmetros de ligação e a cadeia de confiança do servidor. Se o certificado estiver assinado por uma CA pública use, no contentor, `/etc/ssl/certs/ca-certificates.crt` como `MYSQL_ATTR_SSL_CA`. Para uma CA do fornecedor, use um ficheiro entregue pelo painel autorizado. Valide o nome do servidor e a ligação por TLS antes de publicar a demonstração.
+A opção de demonstração usa [MySQL 8.4 no plano gratuito Enzonic](https://enzonic.dev/databases/mysql/). Confirme no painel que a instância selecionada é MySQL e que o plano é gratuito. Obtenha os parâmetros de ligação e a cadeia de confiança do servidor. Se o certificado estiver assinado por uma CA pública use, no contentor, `/etc/ssl/certs/ca-certificates.crt` como `MYSQL_ATTR_SSL_CA`. Para uma CA do fornecedor, use um ficheiro entregue pelo painel autorizado. Valide o nome do servidor e a ligação por TLS antes de publicar a demonstração. No cliente MySQL 8.4, use o hostname também em --tls-sni-servername para que o Enzonic encaminhe a sessão para a branch correta.
 
 Se o fornecedor aceitar uma lista de IP, autorize os [intervalos de saída do serviço Render](https://render.com/docs/outbound-ip-addresses) e a origem de administração durante a migração. Faça a verificação local com cliente MySQL, um certificado CA confiável e o hostname do fornecedor.
 
 ```sh
 mysql --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" --password \
+  --tls-sni-servername="$DB_HOST" \
   --ssl-mode=VERIFY_IDENTITY --ssl-ca="$MYSQL_ATTR_SSL_CA" "$DB_DATABASE" \
-  -e "SHOW SESSION STATUS LIKE 'Ssl_cipher';"
+  -e "SHOW SESSION STATUS WHERE Variable_name IN ('Ssl_cipher','Ssl_version');"
 ```
 
 ## Preparar GitHub e Cloudinary
