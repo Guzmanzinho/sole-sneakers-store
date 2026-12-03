@@ -29,9 +29,9 @@ Referência — Projeto final de Aplicações Centradas em Redes, versão 1.0, a
 | Paginação | Verificado | Catálogo, marcas, gestão e favoritos. O catálogo conserva os filtros. |
 | Envio de email na página de contactos | Verificado com transporte local | Validação, CSRF, limitação de pedidos e Laravel Mail. O envio externo depende de configuração autorizada. |
 | Cloudinary para uploads | Implementado e testado com simulação | SDK e serviço de uploads, substituição e limpeza. O teste remoto exige uma conta Cloudinary. |
-| GitHub | Repositório criado | O origin dedicado foi verificado e associado. A publicação do histórico e Actions permanecem pendentes. |
+| GitHub | Publicado e verificado | Histórico original em `main` e [CI concluída](https://github.com/Guzmanzinho/sole-sneakers-store/actions/runs/47130390899). |
 | Aiven MySQL | Configuração preparada | Aiven encerrou o nível gratuito. O MySQL 8.4 alternativo requer ligação TLS verificada e aceitação académica. |
-| Render com Docker | Configuração preparada | Blueprint Free, Dockerfile, Apache, HTTPS e `/up`. A construção Docker e a URL pública aguardam verificação. |
+| Render com Docker | Imagem verificada em CI | Blueprint Free, Apache e `/up`. A criação do serviço e a URL pública continuam pendentes. |
 | Relatório final e capa | Pendente | A versão privada deve usar a capa CTeSP oficial e a identificação do aluno. |
 | Entrega e defesa | Materiais preparados | `ENTREGA.md` e `DEFESA.md`. As ligações públicas e a data devem ser confirmadas antes da entrega. |
 

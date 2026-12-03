@@ -27,10 +27,10 @@ Consulte [INICIO_WINDOWS.md](INICIO_WINDOWS.md) para arrancar e parar a partir d
 
 | Verificação | Estado confirmado |
 | --- | --- |
-| GitHub | Repositório dedicado criado e associado a `origin`. A publicação da árvore `main` e a execução de Actions dependem da autenticação Git. |
+| GitHub | Ramo `main` publicado no repositório dedicado. Os 13 commits originais e o commit de consolidação foram preservados. |
 | Verificações locais | Vite e Laravel Pint passaram. O comando de chave gerou uma chave em falta, preservou a chave válida numa segunda execução e recusou a chave inválida. A integridade do `.env` local foi preservada. |
 | PHP local | A política de controlo de aplicações do Windows bloqueou a extensão OpenSSL portátil. A execução atual da suíte e o Composer ficaram condicionados pela extensão. Os resultados da auditoria de novembro permanecem registados acima. |
-| Docker e Actions | Workflow atualizado com as duas suítes e verificação de arranque do contentor. Docker não está instalado neste ambiente. YAML e sintaxe dos comandos verificados localmente. Execução em Actions por confirmar. |
+| Docker e Actions | [GitHub Actions](https://github.com/Guzmanzinho/sole-sneakers-store/actions/runs/47130390899) confirmou Composer, npm, Vite, Pint, as suítes em SQLite e MySQL, a construção da imagem e o ensaio de Apache, ficheiros privados, extensões, ligação MySQL e sessão no contentor. |
 | MySQL e TLS | Aiven retirou a criação gratuita de MySQL. Enzonic oferece MySQL 8.4 com TLS e é uma alternativa provisória. A instância remota, o teste de TLS e a autorização do docente estão pendentes. |
 | Cloudinary e Render | Blueprint gratuito e configuração de produção preparados. O acesso às consolas, a URL pública e o ciclo real de imagens estão pendentes. |
 | Entrega | O enunciado inclui uma data divergente na capa. A secção de entrega indica 4 de dezembro de 2026, com defesa a 5 de dezembro. Minutas e requisitos em `ENTREGA.md`. |
