@@ -31,8 +31,8 @@ Referência — Projeto final de Aplicações Centradas em Redes, versão 1.0, a
 | Cloudinary para uploads | Implementado e testado com simulação | SDK e serviço de uploads, substituição e limpeza. O teste remoto exige uma conta Cloudinary. |
 | GitHub | Publicado e verificado | Histórico original em `main` e [CI concluída](https://github.com/Guzmanzinho/sole-sneakers-store/actions/runs/47130390899). |
 | Aiven MySQL | Configuração preparada | Aiven encerrou o nível gratuito. O MySQL 8.4 alternativo requer ligação TLS verificada e aceitação académica. |
-| Render com Docker | Imagem verificada em CI | Blueprint Free, Apache e `/up`. A criação do serviço e a URL pública continuam pendentes. |
-| Relatório final e capa | Pendente | A versão privada deve usar a capa CTeSP oficial e a identificação do aluno. |
-| Entrega e defesa | Materiais preparados | `ENTREGA.md` e `DEFESA.md`. As ligações públicas e a data devem ser confirmadas antes da entrega. |
+| Render com Docker | Blueprint reconhecido | Render reconheceu o Blueprint Free. A criação do serviço e a verificação de HTTPS e `/up` dependem das credenciais dos serviços externos. |
+| Relatório final e capa | PDF privado preparado | Capa CTeSP fornecida pelo aluno e unidade curricular confirmadas. Falta integrar os resultados do deploy quando este for validado. |
+| Entrega e defesa | Materiais preparados | O Teams indica entrega até 3 de dezembro de 2026 às 23h59. Falta adicionar a URL Render e confirmar as contas públicas. |
 
 Os exemplos de permissões de compra do enunciado são concretizados neste tema pelos acessos ao catálogo, à gestão e aos favoritos.

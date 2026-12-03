@@ -14,3 +14,4 @@ As entradas descrevem intervenções no repositório. O aluno deve rever e compl
 - O aluno confirmou a identificação académica e a turma para a versão privada da entrega.
 - Com assistência de Codex, foi criado o repositório GitHub dedicado e preparada a publicação por Docker no plano gratuito do Render. Foram reforçadas as exclusões, a proteção da chave da aplicação e as verificações de CI.
 - Pint, Vite e o ensaio da chave passaram. A política Windows bloqueou o carregamento de OpenSSL na repetição local da suíte. O ramo main ficou publicado. GitHub Actions confirmou Composer, npm, Vite, Pint, as duas suítes e o arranque da imagem Docker com MySQL de CI. As verificações do serviço público estão registadas em PROJECT_STATUS.md.
+- O aluno forneceu a capa CTeSP e confirmou a unidade curricular. O relatório foi exportado e revisto em PDF. Render reconheceu o Blueprint gratuito, que aguarda as ligações a MySQL e Cloudinary.
