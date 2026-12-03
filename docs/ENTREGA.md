@@ -24,7 +24,7 @@ Bom dia, Professor,
 
 Segue a entrega do projeto individual «SOLE Sneakers Store», com o tema «Loja de Sapatilhas».
 
-- Demonstração em Render — [ligação HTTPS verificada]
+- Demonstração em Render — https://sole-sneakers-store.onrender.com
 - Código no GitHub — https://github.com/Guzmanzinho/sole-sneakers-store
 - Conta de cliente — [email e palavra-passe exclusivos de teste]
 - Conta de administrador — [email e palavra-passe exclusivos de teste]
