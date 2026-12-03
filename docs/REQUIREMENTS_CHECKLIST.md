@@ -32,7 +32,7 @@ Referência — Projeto final de Aplicações Centradas em Redes, versão 1.0, a
 | GitHub | Repositório criado | O origin dedicado foi verificado e associado. A publicação do histórico e Actions permanecem pendentes. |
 | Aiven MySQL | Configuração preparada | Aiven encerrou o nível gratuito. O MySQL 8.4 alternativo requer ligação TLS verificada e aceitação académica. |
 | Render com Docker | Configuração preparada | Blueprint Free, Dockerfile, Apache, HTTPS e `/up`. A construção Docker e a URL pública aguardam verificação. |
-| Mini relatório e capa | Minuta preparada | Completar a identificação e incorporar a capa CTeSP oficial antes de exportar o PDF. |
+| Relatório final e capa | Pendente | A versão privada deve usar a capa CTeSP oficial e a identificação do aluno. |
 | Entrega e defesa | Materiais preparados | `ENTREGA.md` e `DEFESA.md`. As ligações públicas e a data devem ser confirmadas antes da entrega. |
 
 Os exemplos de permissões de compra do enunciado são concretizados neste tema pelos acessos ao catálogo, à gestão e aos favoritos.

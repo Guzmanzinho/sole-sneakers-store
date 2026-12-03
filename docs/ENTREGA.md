@@ -28,7 +28,7 @@ Segue a entrega do projeto individual «SOLE Sneakers Store», com o tema «Loja
 - Código no GitHub — https://github.com/Guzmanzinho/sole-sneakers-store (confirmar que main está publicada)
 - Conta de cliente — [email e palavra-passe exclusivos de teste]
 - Conta de administrador — [email e palavra-passe exclusivos de teste]
-- Mini relatório em PDF — [anexo com capa oficial e identificação do aluno]
+- Relatório final em PDF — [anexo com capa oficial e identificação do aluno]
 
 [Acrescente aqui a decisão do docente sobre o fornecedor MySQL, se aplicável.]
 
