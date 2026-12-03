@@ -29,9 +29,9 @@ Referência — Projeto final de Aplicações Centradas em Redes, versão 1.0, a
 | Paginação | Verificado | Catálogo, marcas, gestão e favoritos. O catálogo conserva os filtros. |
 | Envio de email na página de contactos | Verificado com transporte local | Validação, CSRF, limitação de pedidos e Laravel Mail. O envio externo depende de configuração autorizada. |
 | Cloudinary para uploads | Implementado e testado com simulação | SDK e serviço de uploads, substituição e limpeza. O teste remoto exige uma conta Cloudinary. |
-| GitHub | Histórico Git local | Commits incrementais e workflow CI. Repositório remoto e publicação aguardam autorização. |
-| Aiven MySQL | Configuração preparada | TLS e CA documentados. A demonstração gratuita com outro fornecedor depende de aceitação académica. |
-| Render com Docker | Configuração preparada | Dockerfile, Apache, diretório público, HTTPS e `/up`. A construção Docker e o serviço remoto aguardam verificação. |
+| GitHub | Repositório criado | O origin dedicado foi verificado e associado. A publicação do histórico e Actions permanecem pendentes. |
+| Aiven MySQL | Configuração preparada | Aiven encerrou o nível gratuito. O MySQL 8.4 alternativo requer ligação TLS verificada e aceitação académica. |
+| Render com Docker | Configuração preparada | Blueprint Free, Dockerfile, Apache, HTTPS e `/up`. A construção Docker e a URL pública aguardam verificação. |
 | Mini relatório e capa | Minuta preparada | Completar a identificação e incorporar a capa CTeSP oficial antes de exportar o PDF. |
 | Entrega e defesa | Materiais preparados | `ENTREGA.md` e `DEFESA.md`. As ligações públicas e a data devem ser confirmadas antes da entrega. |
 

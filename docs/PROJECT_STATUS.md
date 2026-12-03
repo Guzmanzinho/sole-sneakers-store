@@ -19,30 +19,20 @@ A verificação de imagens usa o disco local no navegador e simulação dos erro
 
 A revisão móvel corrigiu o deslocamento da página causado por uma tabela e pelo seletor de ficheiros. A tabela continua a permitir deslocamento dentro da sua área. O teste confirmou também o carregamento de GSAP e a conclusão da animação do destaque.
 
-## Reiniciar este ambiente Windows
+## Reiniciar no Windows
 
-Nesta cópia de trabalho, as ferramentas portáteis e os dados MySQL estão na pasta `work`. Os comandos seguintes partem da pasta que contém `work` e `outputs`. Se o MySQL local já estiver ativo na porta 33316, avance para o segundo terminal.
+Consulte [INICIO_WINDOWS.md](INICIO_WINDOWS.md) para arrancar e parar a partir da cópia principal.
 
-```powershell
-$mysql = (Resolve-Path 'work/sole-mysql/mysql-8.4.13-winx64/bin/mysqld.exe').Path
-$dados = (Resolve-Path 'work/sole-mysql/data').Path
-& $mysql --no-defaults "--datadir=$dados" --port=33316 --bind-address=127.0.0.1 --mysqlx=OFF
-```
+## Publicação em 3 de dezembro de 2026
 
-No segundo terminal, inicie a aplicação com o catálogo e as contas já carregados.
+| Verificação | Estado confirmado |
+| --- | --- |
+| GitHub | Repositório dedicado criado e associado a `origin`. A publicação da árvore `main` e a execução de Actions dependem da autenticação Git. |
+| Verificações locais | Vite e Laravel Pint passaram. O comando de chave gerou uma chave em falta, preservou a chave válida numa segunda execução e recusou a chave inválida. A integridade do `.env` local foi preservada. |
+| PHP local | A política de controlo de aplicações do Windows bloqueou a extensão OpenSSL portátil. A execução atual da suíte e o Composer ficaram condicionados pela extensão. Os resultados da auditoria de novembro permanecem registados acima. |
+| Docker e Actions | Workflow atualizado com as duas suítes e verificação de arranque do contentor. Docker não está instalado neste ambiente. YAML e sintaxe dos comandos verificados localmente. Execução em Actions por confirmar. |
+| MySQL e TLS | Aiven retirou a criação gratuita de MySQL. Enzonic oferece MySQL 8.4 com TLS e é uma alternativa provisória. A instância remota, o teste de TLS e a autorização do docente estão pendentes. |
+| Cloudinary e Render | Blueprint gratuito e configuração de produção preparados. O acesso às consolas, a URL pública e o ciclo real de imagens estão pendentes. |
+| Entrega | O enunciado inclui uma data divergente na capa. A secção de entrega indica 4 de dezembro de 2026, com defesa a 5 de dezembro. Minutas e requisitos em `ENTREGA.md`. |
 
-```powershell
-$php = (Resolve-Path 'work/sole-toolchain/php.exe').Path
-Set-Location 'outputs/SOLE'
-& $php artisan serve --host=127.0.0.1 --port=8092 --no-reload
-```
-
-Os emails e palavras-passe das duas contas locais estão nas variáveis `SOLE_ADMIN_*` e `SOLE_CLIENT_*` do ficheiro privado `.env`.
-
-## Publicação
-
-- Dockerfile, configuração Apache, Compose e GitHub Actions estão preparados. Docker não estava disponível no ambiente Windows usado nestas verificações.
-- Render, Aiven, Enzonic, Cloudinary e correio real precisam das respetivas contas e segredos para verificação remota. O repositório está pronto para associar ao GitHub autorizado.
-- Aiven encerrou novas instâncias MySQL gratuitas em 6 de novembro de 2026. A demonstração alternativa em Render com outro MySQL depende de aceitação académica e de uma ligação TLS efetivamente verificada.
-- A minuta do relatório foi revista na exportação de uma página para PDF. O aluno deve inserir a identificação e a [capa oficial CTeSP da Universidade da Madeira](https://www.uma.pt/sobre/servicos-administrativos/gabinete-de-comunicacao-e-marketing/formularios/) antes de exportar o ficheiro de entrega.
-- A primeira página do enunciado indica 4 de novembro de 2026. A secção de entrega indica 4 de dezembro de 2026 e defesa a 5 de dezembro. O rascunho de email inclui a pergunta ao docente.
+A documentação de publicação está em [DEPLOYMENT.md](DEPLOYMENT.md). O repositório dedicado está em [GitHub](https://github.com/Guzmanzinho/sole-sneakers-store).

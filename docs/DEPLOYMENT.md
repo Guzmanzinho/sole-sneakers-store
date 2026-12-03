@@ -22,19 +22,18 @@ mysql --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" --password \
 2. Crie ou escolha um ambiente autorizado na [consola Cloudinary](https://cloudinary.com/documentation/php_integration) e obtenha `CLOUDINARY_URL`. O plano gratuito tem um limite de créditos, descrito em [Billing and Plans](https://cloudinary.com/documentation/billing_and_plans). Configure o valor como segredo, apenas no servidor.
 3. Se o domínio de imagens tiver políticas de transformação restritas, autorize as transformações da aplicação ou use versões aprovadas no ambiente Cloudinary.
 
-## Configurar o serviço Render
+## Preparar a primeira publicação no Render Free
 
-1. Em Render, crie um **Web Service**, associe o repositório GitHub autorizado e selecione **Docker**. Use o Dockerfile da raiz, deixe o comando de arranque predefinido e indique `/up` como verificação de saúde.
-2. Gere a chave com `php artisan key:generate --show` num ambiente privado e copie-a para o segredo `APP_KEY` de Render. Conserve a mesma chave entre novos deploys.
-3. Configure `APP_ENV=production`, `APP_DEBUG=false` e `APP_URL` com o URL HTTPS atribuído. Use `SESSION_DRIVER=database`, `SESSION_ENCRYPT=true`, `SESSION_SECURE_COOKIE=true` e `CACHE_STORE=database`.
-4. Defina `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` e `MYSQL_ATTR_SSL_CA`. Para Aiven, adicione `aiven-ca.pem` como **Secret File** e defina o caminho `/etc/secrets/aiven-ca.pem`.
-5. Defina `SOLE_IMAGE_DRIVER=cloudinary` e `CLOUDINARY_URL`. Indique `SOLE_PUBLIC_EMAIL` apenas quando tiver um endereço a divulgar. Conserve `SOLE_DEMO=true` para identificar o catálogo académico.
+1. No [painel de Render](https://dashboard.render.com/), inicie sessão e abra **New → Blueprint**. Autorize apenas o acesso GitHub necessário ao repositório SOLE, selecione `main` e reveja o plano **Free** do serviço. O ficheiro `render.yaml` configura Docker, a porta predefinida, `/up` e a publicação depois de Actions passar.
+2. Preencha os campos de configuração do Blueprint. Use a mesma `APP_KEY` em cada publicação. Use o hostname HTTPS atribuído pelo Render. A aplicação utiliza automaticamente `RENDER_EXTERNAL_URL` quando `APP_URL` não está definida.
+3. Na configuração do MySQL, use os valores de `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` e `MYSQL_ATTR_SSL_CA` que correspondem à instância e à sua CA. Configure `CLOUDINARY_URL` como segredo e confirme que `APP_DEBUG=false`, os cookies são seguros e a sessão usa a base de dados.
+4. O Blueprint permite as migrations no arranque com `SOLE_RUN_MIGRATIONS=true` e o histórico de migrations do Laravel. As migrations existentes são incrementais. As cargas de demonstração são executadas uma vez, separadamente, a partir de uma máquina autorizada. Consulte os passos seguintes.
 
-Veja o [guia Laravel e Docker de Render](https://render.com/docs/deploy-php-laravel-docker) e as [variáveis e ficheiros secretos](https://render.com/docs/configure-environment-variables). Os uploads dinâmicos vão para Cloudinary. O sistema de ficheiros de Render é efémero.
+Se o painel indicar um plano pago, mantenha a preparação em pausa e reveja o plano escolhido. O plano gratuito não suporta o comando de pré-deploy. [Render Free](https://render.com/docs/free) · [Render Blueprint](https://render.com/docs/blueprint-spec)
 
 ## Aplicar as migrations e verificar a publicação
 
-O plano gratuito de Render não tem comando de pré-deploy. Execute a migração numa máquina autorizada com o mesmo código, as variáveis da base remota e o certificado CA armazenados em configuração privada. Valide primeiro o host, a base, o certificado e a cópia de segurança aplicável. Use o PHP local ou uma execução pontual da imagem Docker com o ficheiro de ambiente e a CA montados apenas em tempo de execução.
+Pode executar também as migrations numa máquina autorizada com o mesmo código, as variáveis da base remota e o certificado CA armazenados em configuração privada. Em Windows, utilize um ficheiro ignorado `.env.producao` e inicie cada comando com `php artisan --env=producao`. Valide primeiro o host, a base, o certificado e a cópia de segurança aplicável. Use o PHP local ou uma execução pontual da imagem Docker com o ficheiro de ambiente e a CA montados apenas em tempo de execução.
 
 ```sh
 php artisan migrate:status
@@ -47,4 +46,15 @@ Execute os seeders apenas na configuração inicial da demonstração. Antes do 
 
 Para usar email em Render Free, configure um transporte por HTTPS. O código inclui Resend. Depois de validar o remetente no fornecedor, defina `MAIL_MAILER=resend`, `RESEND_API_KEY`, `MAIL_FROM_ADDRESS` e `SOLE_CONTACT_EMAIL`. Os portos SMTP 25, 465 e 587 estão bloqueados nesse plano. [Limitação SMTP de Render](https://render.com/changelog/free-web-services-will-no-longer-allow-outbound-traffic-to-smtp-ports)
 
-Abra a URL HTTPS e confirme `/up`, catálogo, detalhe de marca, início de sessão, papéis e uma submissão de imagem. Substitua e remova a imagem de ensaio e confirme os resultados em Cloudinary. Repita após um novo deploy para verificar a persistência. Registe a URL, o commit e as verificações que tiver efetuado.
+## Aceitação da publicação
+
+O health check `/up` confirma o arranque da aplicação. Verifique a base de dados separadamente com o comando TLS acima e confirme que o catálogo apresenta os dados semeados.
+
+| Perfil | Verificações |
+| --- | --- |
+| Visitante | Início, catálogo, pesquisa, filtros, preço ascendente e descendente, paginação, detalhes de sapatilha, marcas e relações, destaque ao atualizar e contactos. |
+| Cliente | Registo, login, perfil, favoritos, logout e recusa do painel de administração. |
+| Administração | Login, painel, CRUD dos dois modelos, validação, integridade da marca com produtos e ciclo de imagens. |
+| Serviço | HTTPS, cookies, responsividade, consola, ausência de HTTP 500, persistência após redeploy e primeira resposta depois de o serviço hibernar. |
+
+Para o ensaio Cloudinary, crie uma sapatilha identificada como temporária. Confirme o primeiro recurso na consola e os campos de imagem no MySQL. Substitua-o e registe a nova referência, confirme que a antiga foi eliminada, volte a consultar depois de redeploy e elimine o registo de ensaio. Confirme na consola que o segundo recurso também foi eliminado. Guarde evidência sem incluir segredos.

@@ -8,3 +8,9 @@
 | 28/11/2026 | Execução das suítes em SQLite e MySQL, compilação do frontend, Pint, revisão de dependências, preparação de Docker e CI, conclusão do checklist, guia para defesa e minuta do relatório. |
 
 As entradas descrevem intervenções no repositório. O aluno deve rever e completar a descrição da sua própria participação.
+
+## 3 de dezembro de 2026
+
+- O aluno confirmou a identificação académica e a turma para a versão privada da entrega.
+- Com assistência de Codex, foi criado o repositório GitHub dedicado e preparada a publicação por Docker no plano gratuito do Render. Foram reforçadas as exclusões, a proteção da chave da aplicação e as verificações de CI.
+- Pint, Vite e o ensaio da chave passaram. A política Windows bloqueou o carregamento de OpenSSL na repetição local da suíte. O estado das validações remotas é acompanhado em PROJECT_STATUS.md.
