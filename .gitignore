@@ -27,5 +27,30 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-/.sole-runtime/
-/SOLE-historial.bundle
+# Ficheiros privados e artefactos locais.
+.sole-runtime/
+*.bundle
+*.sql
+*.sql.*
+*.dump
+*.bak
+*.sqlite*
+*.db
+*.log
+*.log.*
+auth.json
+.netrc
+.htpasswd
+.ssh/
+.aws/
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+credentials.json
+secrets.json
+credentials/
+secrets/
+backups/
+/private/
